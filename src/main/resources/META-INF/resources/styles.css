@@ -1,0 +1,47 @@
+/* Tema Delcom: biru #2563EB, biru muda #0EA5FF, kuning #FBBC05, navy #1E293B */
+:root {
+  --lumo-primary-color: #2563EB;
+  --lumo-primary-text-color: #2563EB;
+  --lumo-primary-color-50pct: rgba(37, 99, 235, 0.5);
+  --lumo-primary-color-10pct: rgba(37, 99, 235, 0.1);
+  --kc-blue: #2563EB;
+  --kc-sky: #0EA5FF;
+  --kc-yellow: #FBBC05;
+  --kc-navy: #1E293B;
+  --kc-bg: #F7F9FC;
+  --kc-code: #F1F5F9;
+  --kc-footer: #F3F4F6;
+}
+html, body { background: var(--kc-bg); color: var(--kc-navy); }
+h1, h2 { color: var(--kc-blue); }
+h2 { border-bottom: 3px solid var(--kc-yellow); padding-bottom: 4px; display: inline-block; }
+h3, h4 { color: var(--kc-navy); }
+a { color: var(--kc-blue); }
+
+.kc-app-title { font-size: 1.25rem; margin: 0; color: var(--kc-blue); }
+.kc-navbar { padding: 0 var(--lumo-space-m); }
+.kc-auth-page { background: var(--kc-bg); }
+.kc-auth-card { background: #FFFFFF; border-radius: 12px; box-shadow: 0 4px 24px rgba(30, 41, 59, 0.12); }
+.kc-toolbar { flex-wrap: wrap; align-items: end; }
+
+/* kartu ringkasan */
+.kc-summary-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; width: 100%; }
+.kc-card { background: #FFFFFF; border-radius: 10px; padding: 12px 16px; display: flex; flex-direction: column;
+  border-left: 4px solid var(--kc-blue); box-shadow: 0 1px 4px rgba(30, 41, 59, 0.10); }
+.kc-card-title { font-size: 0.8rem; color: var(--kc-navy); opacity: 0.75; }
+.kc-card-value { font-size: 1.4rem; font-weight: 700; color: var(--kc-blue); }
+
+/* foto */
+.kc-thumb { width: 44px; height: 44px; object-fit: cover; border-radius: 6px; cursor: pointer; }
+.kc-zoom-image { max-width: 100%; max-height: 70vh; display: block; margin: 0 auto; }
+
+/* dialog modal: header primer + footer abu-abu, aksi di kanan */
+vaadin-dialog-overlay.kc-dialog::part(header) { background: var(--kc-blue); color: #FFFFFF; }
+vaadin-dialog-overlay.kc-dialog::part(title) { color: #FFFFFF; }
+vaadin-dialog-overlay.kc-dialog::part(footer) { background: var(--kc-footer); justify-content: flex-end; }
+
+/* kursor interaktif */
+vaadin-button, vaadin-tab, vaadin-menu-bar-button, vaadin-menu-bar-item, vaadin-select, vaadin-grid-sorter,
+vaadin-side-nav-item, vaadin-drawer-toggle, vaadin-upload-file, vaadin-upload-button, a, button { cursor: pointer; }
+vaadin-button[disabled], vaadin-menu-bar-item[disabled], button:disabled { cursor: not-allowed; }
+vaadin-grid-sorter { cursor: pointer; }
