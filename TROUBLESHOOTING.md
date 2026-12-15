@@ -12,8 +12,9 @@ Jadi selalu cek aplikasinya, bukan nginx-nya.
 | 3 | Tidak ada `forward-headers-strategy` di balik proxy -> URL/WebSocket Vaadin salah | `server.forward-headers-strategy: framework` |
 | 4 | Build tanpa `-Pproduction` + `vaadin-dev` ikut -> mode dev gagal di server | `Dockerfile` memakai `-Pproduction`; `vaadin-dev` dipindah ke profile `dev` |
 | 5 | nginx: tak ada header WebSocket & `client_max_body_size` 1 MB (upload foto 413) | contoh di `deploy/nginx.conf` |
+| 6 | Database Delcom lewat PgBouncer (port 6432) -> error `prepared statement does not exist` | `?prepareThreshold=0` pada URL JDBC di `application.yaml` |
 
-## Cara men-deploy (di server)
+## Cara men-deploy (di server dengan Docker)
 
 ```bash
 cp .env.example .env          # isi DB_PASSWORD, ROOT_PASSWORD, OPENAI_*
@@ -44,4 +45,11 @@ Bila masih gagal, jalankan perintah yang sama di komputer sendiri untuk melihat 
 ```bash
 mvn -v                                  # lihat versi Java yang dipakai Maven
 mvn clean package -DskipTests -Pproduction
+```
+
+Di Windows (PowerShell), simpan outputnya ke file agar mudah dikirim:
+
+```powershell
+java -version
+.\mvnw.cmd clean package -DskipTests -Pproduction 2>&1 | Tee-Object build.log
 ```
