@@ -2,15 +2,27 @@ spring:
   application:
     name: ifs25017-proyek-pbo2026-springboot-kopicraft
   datasource:
-    url: jdbc:postgresql://${DB_HOST}:${DB_PORT}/${DB_DATABASE}
-    username: ${DB_USERNAME}
-    password: ${DB_PASSWORD}
+    # Semua nilai punya default agar aplikasi tidak crash (-> 502) saat env belum di-set.
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_DATABASE:pbo2026_kopicraft}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
     driver-class-name: org.postgresql.Driver
+    hikari:
+      connection-timeout: 10000
+      maximum-pool-size: ${DB_POOL_SIZE:10}
   sql:
     init:
       mode: never
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 12MB
 server:
   port: ${APP_PORT:${PORT:8080}}
+  address: 0.0.0.0
+  # Wajib di belakang reverse proxy (nginx): baca X-Forwarded-* agar URL https & WebSocket Push benar.
+  forward-headers-strategy: framework
+  shutdown: graceful
   servlet:
     session:
       timeout: 8h

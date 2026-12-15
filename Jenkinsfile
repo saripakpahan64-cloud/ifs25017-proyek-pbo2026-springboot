@@ -62,5 +62,22 @@ pipeline {
         stage('Package') {
             steps { sh './mvnw -B -DskipTests -Pproduction package' }
         }
+        // Dulu pipeline berhenti di sini: jar jadi tapi tidak pernah dijalankan -> nginx 502.
+        stage('Deploy') {
+            when { expression { sh(returnStatus: true, script: 'command -v docker >/dev/null 2>&1') == 0 } }
+            steps {
+                sh 'docker compose up -d --build --remove-orphans'
+                sh '''#!/bin/sh
+                    for i in $(seq 1 30); do
+                        STATUS="$(docker compose ps --format '{{.Health}}' app 2>/dev/null | head -n1)"
+                        echo "app health: ${STATUS:-unknown}"
+                        [ "$STATUS" = "healthy" ] && exit 0
+                        sleep 5
+                    done
+                    docker compose logs --tail=100 app
+                    exit 1
+                '''
+            }
+        }
     }
 }
