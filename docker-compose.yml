@@ -1,0 +1,45 @@
+# Jalankan:  docker compose up -d --build
+# Lihat log: docker compose logs -f app
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_DATABASE:-pbo2026_kopicraft}
+      POSTGRES_USER: ${DB_USERNAME:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-postgres}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME:-postgres} -d ${DB_DATABASE:-pbo2026_kopicraft}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      APP_PORT: 8080
+      DB_HOST: db            # nama service, BUKAN localhost
+      DB_PORT: 5432
+      DB_DATABASE: ${DB_DATABASE:-pbo2026_kopicraft}
+      DB_USERNAME: ${DB_USERNAME:-postgres}
+      DB_PASSWORD: ${DB_PASSWORD:-postgres}
+      ROOT_USERNAME: ${ROOT_USERNAME:-admin}
+      ROOT_PASSWORD: ${ROOT_PASSWORD:-admin}
+      UPLOAD_DIR: /app/uploads
+      OPENAI_ENDPOINT: ${OPENAI_ENDPOINT:-}
+      OPENAI_KEY: ${OPENAI_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-}
+    ports:
+      - "${APP_PORT:-8080}:8080"
+    volumes:
+      - uploads:/app/uploads
+
+volumes:
+  pgdata:
+  uploads:
