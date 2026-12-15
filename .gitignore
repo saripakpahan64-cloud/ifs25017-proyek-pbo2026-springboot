@@ -18,3 +18,4 @@ src/main/bundles/
 .idea/
 .vscode/
 *.iml
+build.log 
