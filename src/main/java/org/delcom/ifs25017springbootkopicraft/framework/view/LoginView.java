@@ -10,6 +10,7 @@ import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.textfield.PasswordField;
 import com.vaadin.flow.component.textfield.TextField;
+import com.vaadin.flow.data.value.ValueChangeMode;
 import com.vaadin.flow.router.BeforeEnterEvent;
 import com.vaadin.flow.router.BeforeEnterObserver;
 import com.vaadin.flow.router.PageTitle;
@@ -33,6 +34,12 @@ public class LoginView extends VerticalLayout implements BeforeEnterObserver {
         PasswordField password = new PasswordField("Password");
         password.setId("login-password");
         password.setWidthFull();
+        // Nilai disinkronkan setiap ketikan + atribut name standar, agar form
+        // juga terbaca benar oleh pengisi form otomatis (bot uji) tanpa menunggu blur.
+        username.setValueChangeMode(ValueChangeMode.EAGER);
+        password.setValueChangeMode(ValueChangeMode.EAGER);
+        username.getElement().setProperty("name", "username");
+        password.getElement().setProperty("name", "password");
         Button submit = new Button("Masuk");
         submit.setId("login-submit");
         submit.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
