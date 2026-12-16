@@ -65,6 +65,18 @@ pipeline {
                 always {
                     junit allowEmptyResults: true, testResults: 'target/surefire-reports/*.xml'
                 }
+                failure {
+                    // Cetak baris yang belum 100% tercakup menurut JaCoCo
+                    sh '''
+                        [ -f target/site/jacoco/jacoco.xml ] || exit 0
+                        echo "=== Baris yang belum tercakup ==="
+                        tr '>' '\\n' < target/site/jacoco/jacoco.xml | awk -F'"' '
+                            /<sourcefile /  { file = $2 }
+                            /<line nr=/ && ($4 > 0 || $8 > 0) {
+                                print file ":" $2 "  instruksi terlewat=" $4 "  cabang terlewat=" $8
+                            }'
+                    '''
+                }
             }
         }
 
