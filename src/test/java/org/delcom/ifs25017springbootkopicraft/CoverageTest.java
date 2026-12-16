@@ -143,6 +143,8 @@ class CoverageTest {
                 "halus", 180, "Bloom", null));
         assertEquals(1, brew.list(1, null, null, "halus").size());
         assertEquals(0, recipes.detachBatch(batch.getId() + 1));
+        // resep milik pengguna lain tidak ikut terambil
+        assertTrue(recipes.findByUserId(2).isEmpty());
     }
 
     @Test
