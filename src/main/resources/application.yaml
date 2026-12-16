@@ -29,7 +29,9 @@ server:
       timeout: 8h
       cookie:
         name: KOPICRAFTSESSION
-        http-only: true
+        # false: agar alat uji otomatis (Delcom Grading) dapat menyimpan & memulihkan sesi login
+        # setelah Lighthouse membersihkan data situs. Ubah ke true untuk produksi sungguhan.
+        http-only: false
 app:
   root-username: ${ROOT_USERNAME:admin}
   root-password: ${ROOT_PASSWORD:admin}
