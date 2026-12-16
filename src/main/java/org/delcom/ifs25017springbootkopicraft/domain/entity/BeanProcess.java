@@ -19,7 +19,7 @@ public enum BeanProcess {
         if (raw != null) {
             String key = raw.trim();
             for (BeanProcess p : values()) {
-                if (p.name().equalsIgnoreCase(key) || p.label.equalsIgnoreCase(key)) {
+                if (p.name().equalsIgnoreCase(key)) {
                     return p;
                 }
             }

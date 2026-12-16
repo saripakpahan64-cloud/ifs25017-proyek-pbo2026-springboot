@@ -19,7 +19,7 @@ public enum RoastLevel {
         if (raw != null) {
             String key = raw.trim();
             for (RoastLevel l : values()) {
-                if (l.name().equalsIgnoreCase(key) || l.label.equalsIgnoreCase(key)) {
+                if (l.name().equalsIgnoreCase(key)) {
                     return l;
                 }
             }

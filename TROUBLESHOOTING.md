@@ -12,8 +12,15 @@ Jadi selalu cek aplikasinya, bukan nginx-nya.
 | 3 | Tidak ada `forward-headers-strategy` di balik proxy -> URL/WebSocket Vaadin salah | `server.forward-headers-strategy: framework` |
 | 4 | Build tanpa `-Pproduction` + `vaadin-dev` ikut -> mode dev gagal di server | `Dockerfile` memakai `-Pproduction`; `vaadin-dev` dipindah ke profile `dev` |
 | 5 | nginx: tak ada header WebSocket & `client_max_body_size` 1 MB (upload foto 413) | contoh di `deploy/nginx.conf` |
+<<<<<<< HEAD
 
 ## Cara men-deploy (di server)
+=======
+| 6 | Database Delcom lewat PgBouncer (port 6432) -> error `prepared statement does not exist` | `?prepareThreshold=0` pada URL JDBC di `application.yaml` |
+| 7 | Build gagal: `RouterLink` diimpor dari package yang salah di `LoginView` dan `RegisterView` | Impor diganti ke `com.vaadin.flow.router.RouterLink` |
+
+## Cara men-deploy (di server dengan Docker)
+>>>>>>> 7403d15505b585bca0153fbac64f052c29e6d378
 
 ```bash
 cp .env.example .env          # isi DB_PASSWORD, ROOT_PASSWORD, OPENAI_*
@@ -37,6 +44,7 @@ Pastikan `proxy_pass` nginx menunjuk port yang sama dengan port aplikasi (`8080`
 
 ## Deploy Delcom gagal: `Command failed: mvn clean package -DskipTests -Pproduction`
 
+<<<<<<< HEAD
 Server Delcom menjalankan `mvn` langsung (bukan Docker) memakai JDK bawaan server, bukan JDK 25.
 Karena itu `java.version` diturunkan ke **21** (minimum Vaadin 25; kode tidak memakai fitur Java 22+).
 Bila masih gagal, jalankan perintah yang sama di komputer sendiri untuk melihat error lengkapnya:
@@ -45,3 +53,23 @@ Bila masih gagal, jalankan perintah yang sama di komputer sendiri untuk melihat 
 mvn -v                                  # lihat versi Java yang dipakai Maven
 mvn clean package -DskipTests -Pproduction
 ```
+=======
+Server Delcom menjalankan `mvn` langsung (bukan Docker). Log Delcom tidak menampilkan output Maven,
+jadi jalankan perintah yang sama di komputer sendiri untuk melihat error lengkapnya.
+
+Di Command Prompt (cmd):
+
+```cmd
+.\mvnw.cmd clean package -DskipTests -Pproduction > build.log 2>&1
+powershell -command "Get-Content build.log -Tail 40"
+```
+
+Di PowerShell:
+
+```powershell
+java -version
+.\mvnw.cmd clean package -DskipTests -Pproduction 2>&1 | Tee-Object build.log
+```
+
+Jangan commit `build.log` (sudah ada di `.gitignore`).
+>>>>>>> 7403d15505b585bca0153fbac64f052c29e6d378

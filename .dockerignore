@@ -7,3 +7,9 @@ node_modules
 uploads
 .env
 *.iml
+<<<<<<< HEAD
+=======
+.m2/
+.home/
+.scannerwork/
+>>>>>>> 7403d15505b585bca0153fbac64f052c29e6d378
