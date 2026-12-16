@@ -12,7 +12,7 @@ FROM eclipse-temurin:21-jre
 RUN useradd --system --create-home --uid 1001 kopicraft \
  && mkdir -p /app/uploads && chown -R kopicraft:kopicraft /app
 WORKDIR /app
-COPY --from=build /build/target/ifs25017-proyek-pbo2026-springboot-kopicraft-0.0.1-SNAPSHOT.jar app.jar
+COPY --from=build /build/target/ifs25017-proyek-pbo2026-springboot-0.0.1-SNAPSHOT.jar app.jar
 USER kopicraft
 
 ENV APP_PORT=8080 \

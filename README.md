@@ -1,4 +1,4 @@
-# ifs25017-proyek-pbo2026-springboot-kopicraft
+# ifs25017-proyek-pbo2026-springboot
 
 KopiCraft: Latihan (Roastery) + Studi Kasus (KopiCraft AI: resep seduh + Generate AI).
 Spring Boot 4.1.2 · Vaadin 25.3.4 · JDBC PostgreSQL · Java 21+ · Clean Architecture.

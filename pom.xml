@@ -11,9 +11,9 @@
     </parent>
 
     <groupId>org.delcom</groupId>
-    <artifactId>ifs25017-proyek-pbo2026-springboot-kopicraft</artifactId>
+    <artifactId>ifs25017-proyek-pbo2026-springboot</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>ifs25017-proyek-pbo2026-springboot-kopicraft</name>
+    <name>ifs25017-proyek-pbo2026-springboot</name>
     <description>KopiCraft - Roastery &amp; AI Brew Recipes (Spring Boot + Vaadin + JDBC)</description>
 
     <properties>
@@ -98,7 +98,6 @@
                     <excludes>
                         <exclude>**/framework/view/**</exclude>
                         <exclude>**/framework/auth/**</exclude>
-                        <exclude>**/App.class</exclude>
                     </excludes>
                 </configuration>
                 <executions>

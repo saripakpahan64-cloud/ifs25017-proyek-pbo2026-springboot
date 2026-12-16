@@ -1,6 +1,6 @@
 spring:
   application:
-    name: ifs25017-proyek-pbo2026-springboot-kopicraft
+    name: ifs25017-proyek-pbo2026-springboot
   datasource:
     # prepareThreshold=0 wajib karena database Delcom diakses lewat PgBouncer (port 6432).
     # Semua nilai punya default agar aplikasi tidak crash (-> 502) saat env belum di-set.
