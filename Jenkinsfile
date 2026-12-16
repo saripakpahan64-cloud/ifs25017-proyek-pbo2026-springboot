@@ -98,11 +98,19 @@ pipeline {
                     set -e
                     mkdir -p .trivy-cache || true
 
+                    # Pakai cache Maven dari stage Test agar Trivy tidak mengunduh POM
+                    # dari Maven Central (kena 429 Too Many Requests)
+                    export HOME=/tmp
+                    mkdir -p "$HOME/.m2"
+                    ln -sfn "$MAVEN_REPO" "$HOME/.m2/repository"
+
                     trivy --version
 
                     trivy fs \
                         --cache-dir .trivy-cache \
                         --scanners vuln \
+                        --offline-scan \
+                        --skip-version-check \
                         --severity HIGH,CRITICAL \
                         --skip-dirs .m2 \
                         --skip-dirs .home \
