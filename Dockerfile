@@ -12,11 +12,7 @@ FROM eclipse-temurin:21-jre
 RUN useradd --system --create-home --uid 1001 kopicraft \
  && mkdir -p /app/uploads && chown -R kopicraft:kopicraft /app
 WORKDIR /app
-<<<<<<< HEAD
-COPY --from=build /build/target/ifs25017-proyek-pbo2026-springboot-kopicraft-0.0.1-SNAPSHOT.jar app.jar
-=======
 COPY --from=build /build/target/ifs25017-proyek-pbo2026-springboot-0.0.1-SNAPSHOT.jar app.jar
->>>>>>> 7403d15505b585bca0153fbac64f052c29e6d378
 USER kopicraft
 
 ENV APP_PORT=8080 \
@@ -29,8 +25,4 @@ EXPOSE 8080
 HEALTHCHECK --interval=15s --timeout=5s --start-period=90s --retries=5 \
   CMD bash -c '</dev/tcp/127.0.0.1/${APP_PORT}' || exit 1
 
-<<<<<<< HEAD
 ENTRYPOINT ["sh", "-c", "exec java $JAVA_OPTS -jar /app/app.jar"]
-=======
-ENTRYPOINT ["sh", "-c", "exec java $JAVA_OPTS -jar /app/app.jar"]
->>>>>>> 7403d15505b585bca0153fbac64f052c29e6d378
