@@ -19,3 +19,6 @@ src/main/bundles/
 .vscode/
 *.iml
 build.log 
+.m2/
+.home/
+.scannerwork/
