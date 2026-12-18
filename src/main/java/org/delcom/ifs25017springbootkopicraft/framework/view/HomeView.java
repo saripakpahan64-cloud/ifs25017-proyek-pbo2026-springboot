@@ -15,6 +15,7 @@ import com.vaadin.flow.router.RouterLink;
 public class HomeView extends VerticalLayout {
     public HomeView() {
         addClassName("kc-auth-page");
+        getElement().setAttribute("role", "main");
         setSizeFull();
         setAlignItems(FlexComponent.Alignment.CENTER);
         setJustifyContentMode(FlexComponent.JustifyContentMode.CENTER);

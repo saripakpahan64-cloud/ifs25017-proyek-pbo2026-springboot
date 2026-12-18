@@ -14,6 +14,7 @@ import com.vaadin.flow.router.RouterLink;
 public class AboutView extends VerticalLayout {
     public AboutView() {
         addClassName("kc-auth-page");
+        getElement().setAttribute("role", "main");
         setSizeFull();
         setAlignItems(FlexComponent.Alignment.CENTER);
         setJustifyContentMode(FlexComponent.JustifyContentMode.CENTER);

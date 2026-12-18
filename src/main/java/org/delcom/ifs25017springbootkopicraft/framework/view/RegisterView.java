@@ -24,6 +24,7 @@ public class RegisterView extends VerticalLayout implements BeforeEnterObserver 
     public RegisterView(AuthUseCase auth, AuthSession session) {
         this.session = session;
         addClassName("kc-auth-page");
+        getElement().setAttribute("role", "main");
         setSizeFull();
         setAlignItems(FlexComponent.Alignment.CENTER);
         setJustifyContentMode(FlexComponent.JustifyContentMode.CENTER);

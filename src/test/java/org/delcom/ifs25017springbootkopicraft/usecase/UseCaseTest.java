@@ -7,6 +7,7 @@ import org.delcom.ifs25017springbootkopicraft.adapter.ai.InMemoryRoastAiService;
 import org.delcom.ifs25017springbootkopicraft.adapter.repository.BrewRecipeRepository;
 import org.delcom.ifs25017springbootkopicraft.adapter.repository.RoastBatchRepository;
 import org.delcom.ifs25017springbootkopicraft.adapter.repository.UserRepository;
+import org.delcom.ifs25017springbootkopicraft.domain.PasswordHasher;
 import org.delcom.ifs25017springbootkopicraft.domain.entity.*;
 import org.delcom.ifs25017springbootkopicraft.domain.exception.*;
 import org.delcom.ifs25017springbootkopicraft.domain.repository.IBrewAiService;
@@ -69,8 +70,11 @@ class UseCaseTest {
         assertTrue(auth.login("admin", "admin").isAdmin());
         assertFalse(auth.seedRoot("admin", "baru1234"));
         assertTrue(auth.login("admin", "baru1234").isAdmin());
+        String updatedAdminHash = auth.login("admin", "baru1234").getPasswordHash();
         assertFalse(auth.seedRoot("admin", null));
+        assertEquals(updatedAdminHash, auth.login("admin", "baru1234").getPasswordHash());
         assertFalse(auth.seedRoot("budi", "lain1234"));
+        assertEquals(PasswordHasher.hash("rahasia"), auth.login("budi", "rahasia").getPasswordHash());
         assertEquals("budi", auth.login("budi", "rahasia").getUsername());
         assertThrows(ValidationException.class, () -> auth.seedRoot(" ", "x"));
     }

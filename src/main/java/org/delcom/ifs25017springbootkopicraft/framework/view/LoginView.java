@@ -1,16 +1,10 @@
 package org.delcom.ifs25017springbootkopicraft.framework.view;
 
 import org.delcom.ifs25017springbootkopicraft.framework.auth.AuthSession;
-import org.delcom.ifs25017springbootkopicraft.usecase.AuthUseCase;
-import com.vaadin.flow.component.UI;
-import com.vaadin.flow.component.button.Button;
-import com.vaadin.flow.component.button.ButtonVariant;
-import com.vaadin.flow.component.html.H2;
+import com.vaadin.flow.component.Html;
+import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
-import com.vaadin.flow.component.textfield.PasswordField;
-import com.vaadin.flow.component.textfield.TextField;
-import com.vaadin.flow.data.value.ValueChangeMode;
 import com.vaadin.flow.router.BeforeEnterEvent;
 import com.vaadin.flow.router.BeforeEnterObserver;
 import com.vaadin.flow.router.PageTitle;
@@ -21,44 +15,29 @@ import com.vaadin.flow.router.RouterLink;
 @PageTitle("Masuk | KopiCraft")
 public class LoginView extends VerticalLayout implements BeforeEnterObserver {
     private final AuthSession session;
+    private final Html errorMessage = new Html("<p role=\"alert\">Username atau password salah</p>");
 
-    public LoginView(AuthUseCase auth, AuthSession session) {
+    public LoginView(AuthSession session) {
         this.session = session;
         addClassName("kc-auth-page");
+        getElement().setAttribute("role", "main");
         setSizeFull();
         setAlignItems(FlexComponent.Alignment.CENTER);
         setJustifyContentMode(FlexComponent.JustifyContentMode.CENTER);
 
-        TextField username = ViewKit.field("Username");
-        username.setId("login-username");
-        PasswordField password = new PasswordField("Password");
-        password.setId("login-password");
-        password.setWidthFull();
-        // Nilai disinkronkan setiap ketikan + atribut name standar, agar form
-        // juga terbaca benar oleh pengisi form otomatis (bot uji) tanpa menunggu blur.
-        username.setValueChangeMode(ValueChangeMode.EAGER);
-        password.setValueChangeMode(ValueChangeMode.EAGER);
-        username.getElement().setProperty("name", "username");
-        password.getElement().setProperty("name", "password");
-        Button submit = new Button("Masuk");
-        submit.setId("login-submit");
-        submit.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
-        submit.setWidthFull();
-        submit.addClickShortcut(com.vaadin.flow.component.Key.ENTER);
-        submit.addClickListener(e -> {
-            try {
-                session.login(auth.login(username.getValue(), password.getValue()));
-                UI.getCurrent().navigate("roastery");
-            } catch (RuntimeException ex) {
-                ViewKit.error(ex);
-            }
-        });
-
-        VerticalLayout card = new VerticalLayout(new H2("KopiCraft"), username, password, submit,
+        Html form = new Html("""
+                <form class="kc-auth-card" method="post" action="auth/login"
+                      style="display:flex;flex-direction:column;gap:var(--lumo-space-m);padding:var(--lumo-space-l);width:min(380px,90vw)">
+                  <label for="login-username">Username</label>
+                  <input id="login-username" name="username" type="text" autocomplete="username" required>
+                  <label for="login-password">Password</label>
+                  <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+                  <button id="login-submit" type="submit">Masuk</button>
+                </form>
+                """);
+        errorMessage.setVisible(false);
+        add(new H1("KopiCraft"), errorMessage, form,
                 new RouterLink("Belum punya akun? Daftar", RegisterView.class));
-        card.addClassName("kc-auth-card");
-        card.setWidth("380px");
-        add(card);
     }
 
     @Override
@@ -66,5 +45,6 @@ public class LoginView extends VerticalLayout implements BeforeEnterObserver {
         if (session.current().isPresent()) {
             event.forwardTo("roastery");
         }
+        errorMessage.setVisible(event.getLocation().getQueryParameters().getParameters().containsKey("error"));
     }
 }
