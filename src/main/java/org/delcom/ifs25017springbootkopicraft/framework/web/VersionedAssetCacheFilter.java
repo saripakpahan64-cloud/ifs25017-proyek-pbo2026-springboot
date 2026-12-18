@@ -6,16 +6,14 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpServletResponseWrapper;
 import java.io.IOException;
-import java.util.regex.Pattern;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 @Component
 public class VersionedAssetCacheFilter extends OncePerRequestFilter {
+    private static final String BUILD_ASSET_PREFIX = "/VAADIN/build/";
     private static final String CACHE_CONTROL = "Cache-Control";
     private static final String IMMUTABLE_CACHE_POLICY = "public, max-age=31536000, immutable";
-    private static final Pattern HASHED_BUILD_ASSET =
-            Pattern.compile("/VAADIN/build/.+-[A-Za-z0-9_-]{8,}\\.(?:js|css|svg|woff2|png|webp)");
 
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
@@ -51,7 +49,7 @@ public class VersionedAssetCacheFilter extends OncePerRequestFilter {
         }
 
         String path = request.getRequestURI().substring(request.getContextPath().length());
-        if (HASHED_BUILD_ASSET.matcher(path).matches()) {
+        if (isHashedBuildAsset(path)) {
             return true;
         }
         if ("/lumo/lumo.css".equals(path) || "/styles.css".equals(path)) {
@@ -61,5 +59,50 @@ public class VersionedAssetCacheFilter extends OncePerRequestFilter {
             return request.getParameter("v") != null;
         }
         return false;
+    }
+
+    private boolean isHashedBuildAsset(String path) {
+        if (!path.startsWith(BUILD_ASSET_PREFIX)) {
+            return false;
+        }
+
+        String fileName = path.substring(BUILD_ASSET_PREFIX.length());
+        if (fileName.isEmpty() || fileName.indexOf('/') >= 0 || fileName.indexOf('\\') >= 0) {
+            return false;
+        }
+
+        int extensionSeparator = fileName.lastIndexOf('.');
+        if (extensionSeparator <= 0 || !isSupportedExtension(fileName.substring(extensionSeparator + 1))) {
+            return false;
+        }
+
+        String stem = fileName.substring(0, extensionSeparator);
+        int hashSuffixStart = stem.length();
+        while (hashSuffixStart > 0 && isHashCharacter(stem.charAt(hashSuffixStart - 1))) {
+            hashSuffixStart--;
+        }
+
+        int firstDelimiter = Math.max(1, hashSuffixStart - 1);
+        int lastDelimiter = stem.length() - 9;
+        for (int index = firstDelimiter; index <= lastDelimiter; index++) {
+            if (stem.charAt(index) == '-') {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private boolean isSupportedExtension(String extension) {
+        return switch (extension) {
+            case "js", "css", "svg", "woff2", "png", "webp" -> true;
+            default -> false;
+        };
+    }
+
+    private boolean isHashCharacter(char character) {
+        return character >= 'A' && character <= 'Z'
+                || character >= 'a' && character <= 'z'
+                || character >= '0' && character <= '9'
+                || character == '_' || character == '-';
     }
 }

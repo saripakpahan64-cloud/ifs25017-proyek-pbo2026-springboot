@@ -27,6 +27,33 @@ class VersionedAssetCacheFilterTest {
     }
 
     @Test
+    void acceptsDottedNamesAndRejectsMalformedBuildAssets() throws Exception {
+        assertCachePolicy(run("GET", "/VAADIN/build/generated.flow-imports-B-aQruVm.js", request -> {
+        }, response -> {
+        }));
+        assertUncachedBuildAsset("/VAADIN/build/chunk-1234567.js");
+        assertUncachedBuildAsset("/VAADIN/build/chunk-file-12345678.exe");
+        assertUncachedBuildAsset("/VAADIN/build/nested/chunk-file-12345678.js");
+        assertUncachedBuildAsset("/VAADIN/build/nested\\chunk-file-12345678.js");
+        assertUncachedBuildAsset("/VAADIN/build/");
+        assertUncachedBuildAsset("/VAADIN/build/chunk-file-12345678");
+        assertUncachedBuildAsset("/VAADIN/build/chunkfile12345678.js");
+
+        String longHyphenPath = "/VAADIN/build/" + "chunk-".repeat(5000) + "!" + "a".repeat(50000);
+        assertUncachedBuildAsset(longHyphenPath + ".js");
+    }
+
+    @Test
+    void cachesAllSupportedBuildAssetExtensions() throws Exception {
+        for (String extension : new String[] {"js", "css", "svg", "woff2", "png", "webp"}) {
+            assertCachePolicy(run("GET", "/VAADIN/build/release.v2:}file-A_bC1234." + extension,
+                    request -> {
+                    }, response -> {
+                    }));
+        }
+    }
+
+    @Test
     void cachesVaadinStylesAndVersionedPushScript() throws Exception {
         assertCachePolicy(run("GET", "/lumo/lumo.css", request -> request.setParameter("v-c", "version"),
                 response -> response.addHeader("Cache-Control", "max-age=3600")));
@@ -71,6 +98,11 @@ class VersionedAssetCacheFilterTest {
 
     private void assertCachePolicy(MockHttpServletResponse response) {
         assertEquals(IMMUTABLE_CACHE_POLICY, response.getHeader("Cache-Control"));
+    }
+
+    private void assertUncachedBuildAsset(String path) throws Exception {
+        assertEquals("max-age=3600", run("GET", path, request -> {
+        }, response -> response.setHeader("Cache-Control", "max-age=3600")).getHeader("Cache-Control"));
     }
 
     @FunctionalInterface
