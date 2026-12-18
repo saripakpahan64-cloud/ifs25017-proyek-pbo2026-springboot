@@ -24,6 +24,8 @@ import org.delcom.ifs25017springbootkopicraft.usecase.BrewUseCase;
 import org.delcom.ifs25017springbootkopicraft.usecase.RoastAiUseCase;
 import org.delcom.ifs25017springbootkopicraft.usecase.RoastUseCase;
 import org.delcom.ifs25017springbootkopicraft.usecase.UserUseCase;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.context.annotation.Bean;
@@ -35,6 +37,7 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 /** Composition root: seluruh wiring dependency aplikasi ada di sini. */
 @Configuration
 public class AppConfig {
+    private static final Logger LOGGER = LoggerFactory.getLogger(AppConfig.class);
 
     // ---- persistence
     @Bean
@@ -150,7 +153,7 @@ public class AppConfig {
             try {
                 auth.seedRoot(username, password);
             } catch (RuntimeException e) {
-                System.err.println("[SEED] gagal membuat admin: " + e.getMessage());
+                LOGGER.error("[SEED] gagal membuat admin", e);
             }
         };
     }

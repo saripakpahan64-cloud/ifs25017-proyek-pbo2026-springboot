@@ -18,7 +18,7 @@ class JdbcRepositoryTest {
     JdbcBrewRecipeRepository recipes;
 
     @BeforeEach
-    void setUp() {
+    void initializeRepositories() {
         DriverManagerDataSource ds = new DriverManagerDataSource(
                 "jdbc:h2:mem:" + UUID.randomUUID() + ";MODE=PostgreSQL;DB_CLOSE_DELAY=-1", "sa", "");
         JdbcTemplate jdbc = new JdbcTemplate(ds);

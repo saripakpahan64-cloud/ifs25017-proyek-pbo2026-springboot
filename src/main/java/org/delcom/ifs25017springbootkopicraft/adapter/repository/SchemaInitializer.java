@@ -1,9 +1,13 @@
 package org.delcom.ifs25017springbootkopicraft.adapter.repository;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.jdbc.core.JdbcTemplate;
 
 /** Membuat tabel bila belum ada (dipanggil saat startup dan pada tes H2). */
 public class SchemaInitializer {
+    private static final Logger LOGGER = LoggerFactory.getLogger(SchemaInitializer.class);
+
     private final JdbcTemplate jdbc;
 
     public SchemaInitializer(JdbcTemplate jdbc) {
@@ -21,8 +25,7 @@ public class SchemaInitializer {
                 while (cause.getCause() != null) {
                     cause = cause.getCause();
                 }
-                System.err.println("[SCHEMA] percobaan " + i + "/" + attempts + " gagal: "
-                        + cause.getMessage());
+                LOGGER.warn("[SCHEMA] percobaan {}/{} gagal: {}", i, attempts, cause.getMessage());
                 try {
                     Thread.sleep(delayMs);
                 } catch (InterruptedException ie) {
