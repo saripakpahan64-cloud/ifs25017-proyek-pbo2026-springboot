@@ -25,7 +25,7 @@ public enum BrewMethod {
         if (raw != null && !raw.isBlank()) {
             String key = normalize(raw);
             for (BrewMethod m : values()) {
-                if (normalize(m.name()).equals(key) || normalize(m.label).equals(key)) {
+                if (normalize(m.name()).equals(key)) {
                     return m;
                 }
             }

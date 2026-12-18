@@ -40,7 +40,7 @@ public class AppConfig {
     @Bean
     public SchemaInitializer schemaInitializer(JdbcTemplate jdbc) {
         SchemaInitializer initializer = new SchemaInitializer(jdbc);
-        initializer.init();
+        initializer.initWithRetry(10, 3000);
         return initializer;
     }
 
@@ -146,6 +146,12 @@ public class AppConfig {
     @Bean
     public ApplicationRunner rootSeeder(AuthUseCase auth, @Value("${app.root-username}") String username,
                                         @Value("${app.root-password}") String password) {
-        return args -> auth.seedRoot(username, password);
+        return args -> {
+            try {
+                auth.seedRoot(username, password);
+            } catch (RuntimeException e) {
+                System.err.println("[SEED] gagal membuat admin: " + e.getMessage());
+            }
+        };
     }
 }

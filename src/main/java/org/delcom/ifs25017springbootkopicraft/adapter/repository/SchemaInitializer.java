@@ -10,6 +10,25 @@ public class SchemaInitializer {
         this.jdbc = jdbc;
     }
 
+    /** Mencoba init beberapa kali; tidak pernah melempar agar aplikasi tetap hidup (hindari 502). */
+    public boolean initWithRetry(int attempts, long delayMs) {
+        for (int i = 1; i <= attempts; i++) {
+            try {
+                init();
+                return true;
+            } catch (RuntimeException e) {
+                System.err.println("[SCHEMA] percobaan " + i + "/" + attempts + " gagal: " + e.getMessage());
+                try {
+                    Thread.sleep(delayMs);
+                } catch (InterruptedException ie) {
+                    Thread.currentThread().interrupt();
+                    return false;
+                }
+            }
+        }
+        return false;
+    }
+
     public void init() {
         jdbc.execute("""
                 CREATE TABLE IF NOT EXISTS users (
