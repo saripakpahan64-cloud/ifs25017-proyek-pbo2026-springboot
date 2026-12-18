@@ -101,11 +101,14 @@ class JdbcRepositoryTest {
     @org.junit.jupiter.api.Test
     void initWithRetryHandlesFailureAndSuccess() {
         org.springframework.jdbc.core.JdbcTemplate bad = org.mockito.Mockito.mock(org.springframework.jdbc.core.JdbcTemplate.class);
-        org.mockito.Mockito.doThrow(new RuntimeException("down")).when(bad).execute(org.mockito.ArgumentMatchers.anyString());
+        org.mockito.Mockito.doThrow(new RuntimeException("down", new IllegalStateException("database unavailable")))
+                .when(bad).execute(org.mockito.ArgumentMatchers.anyString());
         org.junit.jupiter.api.Assertions.assertFalse(new SchemaInitializer(bad).initWithRetry(2, 1));
         Thread.currentThread().interrupt();
         org.junit.jupiter.api.Assertions.assertFalse(new SchemaInitializer(bad).initWithRetry(2, 1));
         Thread.interrupted();
-        org.junit.jupiter.api.Assertions.assertTrue(new SchemaInitializer(new JdbcTemplate(new DriverManagerDataSource("jdbc:h2:mem:" + UUID.randomUUID() + ";MODE=PostgreSQL", "sa", ""))).initWithRetry(1, 1));
+        org.junit.jupiter.api.Assertions.assertTrue(new SchemaInitializer(new JdbcTemplate(new DriverManagerDataSource(
+                "jdbc:h2:mem:" + UUID.randomUUID() + ";MODE=PostgreSQL;DB_CLOSE_DELAY=-1", "sa", "")))
+                .initWithRetry(1, 1));
     }
 }

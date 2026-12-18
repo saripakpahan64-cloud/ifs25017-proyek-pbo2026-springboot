@@ -17,7 +17,12 @@ public class SchemaInitializer {
                 init();
                 return true;
             } catch (RuntimeException e) {
-                System.err.println("[SCHEMA] percobaan " + i + "/" + attempts + " gagal: " + e.getMessage());
+                Throwable cause = e;
+                while (cause.getCause() != null) {
+                    cause = cause.getCause();
+                }
+                System.err.println("[SCHEMA] percobaan " + i + "/" + attempts + " gagal: "
+                        + cause.getMessage());
                 try {
                     Thread.sleep(delayMs);
                 } catch (InterruptedException ie) {

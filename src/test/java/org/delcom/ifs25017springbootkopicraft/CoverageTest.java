@@ -1,6 +1,7 @@
 package org.delcom.ifs25017springbootkopicraft;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -33,6 +34,16 @@ class CoverageTest {
 
     @TempDir
     Path dir;
+
+    @Test
+    void rootSeederMenanganiKegagalanSeed() {
+        AuthUseCase auth = mock(AuthUseCase.class);
+        org.mockito.Mockito.doThrow(new IllegalStateException("database down"))
+                .when(auth).seedRoot("admin", "admin");
+        AppConfig config = new AppConfig();
+
+        assertDoesNotThrow(() -> config.rootSeeder(auth, "admin", "admin").run(null));
+    }
 
     @Test
     void aiServiceDipilihDariKonfigurasi() {

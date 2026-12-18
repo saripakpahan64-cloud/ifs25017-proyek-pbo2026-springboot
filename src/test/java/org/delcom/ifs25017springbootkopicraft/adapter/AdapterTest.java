@@ -144,7 +144,7 @@ class AdapterTest {
                 535, 205, 690, null, null, LocalDateTime.now());
         RoastPresenter rp = new RoastPresenter();
         assertEquals("[7] Guji | 1,000.00 g -> 840.00 g | Loss 16.00% | [Medium]" + System.lineSeparator()
-                + "DTR: 22.46% | Drop: 205 °C | Durasi: 11:30", rp.format(b).replace("\n", System.lineSeparator()));
+                + "DTR: 22.46% | Drop: 205 °C | Durasi: 11:30", rp.format(b));
         assertEquals("15.80%", rp.percent(15.8));
         assertEquals("Rata-rata Weight Loss: 15.80% | Rata-rata DTR: 21.40%",
                 rp.summaryLine(new ProductionSummary(1, 1, 15.8, 21.4, 0)));
