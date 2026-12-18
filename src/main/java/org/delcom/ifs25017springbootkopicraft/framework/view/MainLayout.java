@@ -25,6 +25,14 @@ public class MainLayout extends AppLayout implements BeforeEnterObserver {
         this.session = session;
         this.storage = storage;
         setPrimarySection(Section.DRAWER);
+        getElement().executeJs("""
+                const appLayout = this;
+                customElements.whenDefined('vaadin-app-layout').then(() => {
+                    const content = appLayout.shadowRoot
+                        && appLayout.shadowRoot.querySelector('[part="content"]');
+                    if (content) content.setAttribute('role', 'main');
+                });
+                """);
     }
 
     @Override
@@ -55,6 +63,8 @@ public class MainLayout extends AppLayout implements BeforeEnterObserver {
         });
 
         SideNav nav = new SideNav();
+        nav.getElement().setAttribute("role", "navigation");
+        nav.getElement().setAttribute("aria-label", "Navigasi utama");
         nav.addItem(new SideNavItem("Roastery", "roastery", com.vaadin.flow.component.icon.VaadinIcon.FIRE.create()));
         nav.addItem(new SideNavItem("Resep", "recipes", com.vaadin.flow.component.icon.VaadinIcon.COFFEE.create()));
         if (user.isAdmin()) {
@@ -67,6 +77,7 @@ public class MainLayout extends AppLayout implements BeforeEnterObserver {
         bar.setAlignItems(com.vaadin.flow.component.orderedlayout.FlexComponent.Alignment.CENTER);
         bar.expand(title);
         bar.addClassName("kc-navbar");
+        bar.getElement().setAttribute("role", "banner");
 
         addToNavbar(bar);
         addToDrawer(nav);

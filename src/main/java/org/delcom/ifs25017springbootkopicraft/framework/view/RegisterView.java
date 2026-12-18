@@ -5,7 +5,7 @@ import org.delcom.ifs25017springbootkopicraft.usecase.AuthUseCase;
 import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
-import com.vaadin.flow.component.html.H2;
+import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.textfield.PasswordField;
@@ -51,7 +51,7 @@ public class RegisterView extends VerticalLayout implements BeforeEnterObserver 
             }
         });
 
-        VerticalLayout card = new VerticalLayout(new H2("Daftar Akun"), username, name, password, submit,
+        VerticalLayout card = new VerticalLayout(new H1("Daftar Akun"), username, name, password, submit,
                 new RouterLink("Sudah punya akun? Masuk", LoginView.class));
         card.addClassName("kc-auth-card");
         card.setWidth("380px");
