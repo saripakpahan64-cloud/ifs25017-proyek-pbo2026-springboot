@@ -48,7 +48,7 @@ public class LoginView extends VerticalLayout implements BeforeEnterObserver {
         submit.addClickListener(e -> {
             try {
                 session.login(auth.login(username.getValue(), password.getValue()));
-                UI.getCurrent().navigate("");
+                UI.getCurrent().navigate("roastery");
             } catch (RuntimeException ex) {
                 ViewKit.error(ex);
             }
@@ -64,7 +64,7 @@ public class LoginView extends VerticalLayout implements BeforeEnterObserver {
     @Override
     public void beforeEnter(BeforeEnterEvent event) {
         if (session.current().isPresent()) {
-            event.forwardTo("");
+            event.forwardTo("roastery");
         }
     }
 }

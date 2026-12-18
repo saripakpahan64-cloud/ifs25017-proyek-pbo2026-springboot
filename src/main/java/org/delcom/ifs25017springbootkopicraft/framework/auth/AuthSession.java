@@ -64,7 +64,7 @@ public class AuthSession {
             return false;
         }
         if (adminOnly && !user.get().isAdmin()) {
-            event.forwardTo("");
+            event.forwardTo("roastery");
             return false;
         }
         return true;

@@ -36,7 +36,7 @@ import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
 /** Dashboard batch roasting + kartu ringkasan produksi + Generate AI profil roasting. */
-@Route(value = "", layout = MainLayout.class)
+@Route(value = "roastery", layout = MainLayout.class)
 @PageTitle("Roastery | KopiCraft")
 public class RoasteryView extends VerticalLayout implements com.vaadin.flow.router.BeforeEnterObserver {
     private final AuthSession session;

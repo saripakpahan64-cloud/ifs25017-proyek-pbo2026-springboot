@@ -55,7 +55,7 @@ public class MainLayout extends AppLayout implements BeforeEnterObserver {
         });
 
         SideNav nav = new SideNav();
-        nav.addItem(new SideNavItem("Roastery", "", com.vaadin.flow.component.icon.VaadinIcon.FIRE.create()));
+        nav.addItem(new SideNavItem("Roastery", "roastery", com.vaadin.flow.component.icon.VaadinIcon.FIRE.create()));
         nav.addItem(new SideNavItem("Resep", "recipes", com.vaadin.flow.component.icon.VaadinIcon.COFFEE.create()));
         if (user.isAdmin()) {
             nav.addItem(new SideNavItem("Pengguna", "users", com.vaadin.flow.component.icon.VaadinIcon.USERS.create()));

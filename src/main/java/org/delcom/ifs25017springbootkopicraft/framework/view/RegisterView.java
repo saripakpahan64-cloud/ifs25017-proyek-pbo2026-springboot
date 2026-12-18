@@ -44,7 +44,7 @@ public class RegisterView extends VerticalLayout implements BeforeEnterObserver 
                 var user = auth.register(username.getValue(), name.getValue(), password.getValue());
                 session.login(user);
                 ViewKit.ok("Registrasi berhasil. Selamat datang, " + user.getName() + "!");
-                UI.getCurrent().navigate("");
+                UI.getCurrent().navigate("roastery");
             } catch (RuntimeException ex) {
                 ViewKit.error(ex);
             }
@@ -60,7 +60,7 @@ public class RegisterView extends VerticalLayout implements BeforeEnterObserver 
     @Override
     public void beforeEnter(BeforeEnterEvent event) {
         if (session.current().isPresent()) {
-            event.forwardTo("");
+            event.forwardTo("roastery");
         }
     }
 }
