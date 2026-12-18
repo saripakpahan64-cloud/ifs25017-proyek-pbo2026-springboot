@@ -40,7 +40,14 @@ public class AuthUseCase {
     /** Membuat admin dari ROOT_* bila belum ada. Mengembalikan true bila admin baru dibuat. */
     public boolean seedRoot(String username, String password) {
         String u = Validation.requireText("ROOT_USERNAME", username).toLowerCase();
-        if (users.findByUsername(u).isPresent()) {
+        var existing = users.findByUsername(u);
+        if (existing.isPresent()) {
+            User admin = existing.get();
+            // Samakan password admin dengan ROOT_PASSWORD agar akun uji selalu bisa login.
+            if (admin.isAdmin() && password != null && !PasswordHasher.matches(password, admin.getPasswordHash())) {
+                admin.setPasswordHash(PasswordHasher.hash(password));
+                users.save(admin);
+            }
             return false;
         }
         users.save(new User(null, u, "Administrator", PasswordHasher.hash(password), Role.ADMIN, null,

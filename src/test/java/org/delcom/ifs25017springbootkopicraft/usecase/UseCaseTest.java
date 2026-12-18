@@ -67,6 +67,11 @@ class UseCaseTest {
         assertTrue(auth.seedRoot("admin", "admin"));
         assertFalse(auth.seedRoot("admin", "admin"));
         assertTrue(auth.login("admin", "admin").isAdmin());
+        assertFalse(auth.seedRoot("admin", "baru1234"));
+        assertTrue(auth.login("admin", "baru1234").isAdmin());
+        assertFalse(auth.seedRoot("admin", null));
+        assertFalse(auth.seedRoot("budi", "lain1234"));
+        assertEquals("budi", auth.login("budi", "rahasia").getUsername());
         assertThrows(ValidationException.class, () -> auth.seedRoot(" ", "x"));
     }
 
